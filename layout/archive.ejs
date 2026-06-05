@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<%- partial('_partial/head') %>
+<body>
+  <%- partial('_partial/header') %>
+  <main class="site-main">
+    <h1 class="page-title">归档</h1>
+    <%
+      var currentYear = null;
+      var openList = false;
+    %>
+    <% page.posts.each(function(post) { %>
+      <% var year = date(post.date, 'YYYY'); %>
+      <% if (year !== currentYear) { %>
+        <% if (openList) { %></ul><% } %>
+        <h2 class="archive-year"><%= year %></h2>
+        <ul class="archive-list">
+        <% currentYear = year; openList = true; %>
+      <% } %>
+      <li class="archive-item">
+        <span class="archive-date"><%= date(post.date, 'MM-DD') %></span>
+        <a href="<%- url_for(post.path) %>"><%= post.title %></a>
+      </li>
+    <% }) %>
+    <% if (openList) { %></ul><% } %>
+    <%- partial('_partial/pagination') %>
+  </main>
+  <%- partial('_partial/footer') %>
+  <%- js('js/toc') %>
+</body>
+</html>
