@@ -1,0 +1,11 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a href="<%- url_for('/') %>" class="site-title"><%= config.title %></a>
+    <nav class="site-nav">
+      <% for (var name in theme.menu) { %>
+        <a href="<%- url_for(theme.menu[name]) %>"><%= name %></a>
+      <% } %>
+      <button class="theme-toggle" id="theme-toggle" aria-label="切换暗色模式">🌙</button>
+    </nav>
+  </div>
+</header>
