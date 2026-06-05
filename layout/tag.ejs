@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<%- partial('_partial/head') %>
+<body>
+  <%- partial('_partial/header') %>
+  <main class="site-main">
+    <h1 class="taxonomy-title">标签：<%= page.tag %></h1>
+    <ul class="archive-list">
+      <% page.posts.each(function(post) { %>
+      <li class="archive-item">
+        <span class="archive-date"><%= date(post.date, 'YYYY-MM-DD') %></span>
+        <a href="<%- url_for(post.path) %>"><%= post.title %></a>
+      </li>
+      <% }) %>
+    </ul>
+    <%- partial('_partial/pagination') %>
+  </main>
+  <%- partial('_partial/footer') %>
+  <%- js('js/toc') %>
+</body>
+</html>
