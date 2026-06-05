@@ -3,8 +3,7 @@
     &copy;
     <% var since = theme.since || config.since; %>
     <% var now = new Date().getFullYear(); %>
-    <%= since %>
-    <% if (since && parseInt(since) < now) { %>&ndash;<%= now %><% } %>
+    <% if (since) { %><%= since %><% if (parseInt(since) < now) { %>&ndash;<%= now %><% } %> <% } else { %><%= now %> <% } %>
     <%= config.author || config.title %>
   </p>
   <p>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> &middot; Theme Typora Default</p>
