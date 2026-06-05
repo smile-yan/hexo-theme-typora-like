@@ -1,0 +1,61 @@
+.post-toc {
+  width: 220px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 80px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.toc-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* Hexo toc() 生成的结构 */
+.toc,
+.toc-child {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toc-child {
+  padding-left: 12px;
+}
+
+.toc-item {
+  padding: 2px 0;
+}
+
+.toc-link {
+  color: var(--text-muted);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-left: 8px;
+  border-left: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.toc-link:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.toc-link.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+}
+
+/* 隐藏 list_number: false 时仍可能出现的序号 */
+.toc-number {
+  display: none;
+}
