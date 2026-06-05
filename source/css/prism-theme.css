@@ -1,0 +1,26 @@
+/* Prism 代码块背景与边框，与 variables.css 保持一致 */
+pre[class*="language-"] {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin: 0;
+}
+
+code[class*="language-"],
+pre[class*="language-"] {
+  font-family: 'Source Code Pro', 'Courier New', monospace;
+  font-size: 0.875em;
+}
+
+/* 暗色模式下 Prism Tomorrow 的背景也走变量 */
+[data-theme="dark"] pre[class*="language-"] {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border);
+}
+
+@media (prefers-color-scheme: dark) {
+  pre[class*="language-"] {
+    background: var(--bg-secondary) !important;
+    border-color: var(--border);
+  }
+}
