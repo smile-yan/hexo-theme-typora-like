@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git commit *)",
+      "Bash(git -C /Users/yanshili/me/typora-like log --oneline -5)",
+      "Bash(git -C /Users/yanshili/me/typora-like add layout/_partial/head.ejs)",
+      "Bash(git -C /Users/yanshili/me/typora-like commit -m \"feat: add head partial with MathJax and Prism CDN setup\")",
+      "Bash(git -C /Users/yanshili/me/typora-like add layout/_partial/header.ejs layout/_partial/footer.ejs)",
+      "Bash(git -C /Users/yanshili/me/typora-like commit -m \"feat: add header and footer partials\")",
+      "Bash(git -C /Users/yanshili/me/typora-like add layout/_partial/pagination.ejs)",
+      "Bash(git -C /Users/yanshili/me/typora-like commit -m \"feat: add pagination partial\")",
+      "Bash(git -C /Users/yanshili/me/typora-like add layout/_partial/post-toc.ejs)",
+      "Bash(git -C /Users/yanshili/me/typora-like commit -m \"feat: add post TOC partial\")",
+      "Bash(node --check /Users/yanshili/me/typora-like/source/js/toc.js)",
+      "Bash(echo \"exit:$?\")",
+      "Bash(git -C /Users/yanshili/me/typora-like add source/js/toc.js)",
+      "Bash(git -C /Users/yanshili/me/typora-like commit -m \"feat: add TOC highlight and dark mode toggle JS\")",
+      "Bash(git *)",
+      "Bash(node --check source/js/toc.js)",
+      "Bash(node *)",
+      "Bash(npx hexo *)",
+      "Bash(hexo version *)",
+      "Bash(hexo init *)",
+      "Bash(ln -sfn /Users/yanshili/me/typora-like /tmp/hexo-demo/themes/typora-default)",
+      "Read(//private/tmp/hexo-demo/themes/**)",
+      "Bash(rm /tmp/hexo-demo/source/_posts/hello-world.md)",
+      "Bash(hexo generate *)",
+      "Bash(hexo server *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4000/)",
+      "Bash(open *)"
+    ]
+  }
+}
