@@ -1,0 +1,7 @@
+<% var tocHtml = toc(page.content, { list_number: false, max_depth: 4 }); %>
+<% if (tocHtml) { %>
+<aside class="post-toc">
+  <div class="toc-title">目录</div>
+  <%- tocHtml %>
+</aside>
+<% } %>
