@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<%- partial('_partial/head') %>
+<body>
+  <%- partial('_partial/header') %>
+  <main class="site-main">
+    <ul class="article-list">
+      <% page.posts.each(function(post) { %>
+      <li class="article-item">
+        <h2 class="article-item-title">
+          <a href="<%- url_for(post.path) %>"><%= post.title %></a>
+        </h2>
+        <div class="article-item-meta">
+          <%= date(post.date, 'YYYY-MM-DD') %>
+          <% if (post.categories && post.categories.length) { %>
+            &middot;
+            <% post.categories.each(function(cat) { %>
+              <a href="<%- url_for(cat.path) %>"><%= cat.name %></a>
+            <% }) %>
+          <% } %>
+        </div>
+        <% if (post.excerpt) { %>
+          <div class="article-item-excerpt"><%- post.excerpt %></div>
+        <% } %>
+        <a href="<%- url_for(post.path) %>" class="read-more">阅读更多 &rarr;</a>
+      </li>
+      <% }) %>
+    </ul>
+    <%- partial('_partial/pagination') %>
+  </main>
+  <%- partial('_partial/footer') %>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script>Prism.plugins.autoloader.languages_path = 'https://cdn.jsdelivr.net/npm/prismjs@1/components/';</script>
+  <%- js('js/toc') %>
+</body>
+</html>
