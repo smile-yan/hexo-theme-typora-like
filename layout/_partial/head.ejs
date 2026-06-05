@@ -1,0 +1,50 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title ? page.title + ' | ' + config.title : config.title %></title>
+  <meta name="description" content="<%= page.description || config.description || '' %>">
+
+  <%- css('css/variables') %>
+  <%- css('css/base') %>
+  <%- css('css/layout') %>
+  <%- css('css/post') %>
+  <%- css('css/toc') %>
+  <%- css('css/prism-theme') %>
+
+  <!-- Prism CSS：亮色默认加载，暗色初始屏蔽 -->
+  <link id="prism-light" rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/prismjs@1/themes/prism.css">
+  <link id="prism-dark" rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/prismjs@1/themes/prism-tomorrow.css"
+        media="not all">
+
+  <!-- MathJax 3 -->
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$']],
+      displayMath: [['$$', '$$']],
+      processEscapes: true
+    },
+    options: {
+      skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+    }
+  };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- 防闪烁：页面渲染前应用已保存的主题 -->
+  <script>
+  (function () {
+    var t = localStorage.getItem('theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', t);
+    if (t === 'dark') {
+      var l = document.getElementById('prism-light');
+      var d = document.getElementById('prism-dark');
+      if (l) l.media = 'not all';
+      if (d) d.media = 'all';
+    }
+  })();
+  </script>
+</head>
